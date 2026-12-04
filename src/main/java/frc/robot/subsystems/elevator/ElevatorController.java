@@ -2,7 +2,10 @@ package frc.robot.subsystems.elevator;
 
 import static edu.wpi.first.units.Units.Newton;
 
+import java.security.PublicKey;
+
 import com.revrobotics.PersistMode;
+import com.revrobotics.RelativeEncoder;
 import com.revrobotics.ResetMode;
 import com.revrobotics.spark.ClosedLoopSlot;
 import com.revrobotics.spark.FeedbackSensor;
@@ -17,6 +20,7 @@ public class ElevatorController {
     private final SparkMax leftElevator;
 
     private final SparkMax rightElevator;
+    
 
     private final SparkClosedLoopController leftPID;
 
@@ -34,6 +38,7 @@ public class ElevatorController {
         baseConfig.voltageCompensation(ElevatorConstants.VOLTAGE_COMPENSATION);
         baseConfig.smartCurrentLimit(ElevatorConstants.CURRENT_LIMIT);
         baseConfig.encoder.positionConversionFactor(ElevatorConstants.CONVERSION_FACTOR);
+        baseConfig.encoder.velocityConversionFactor(ElevatorConstants.CONVERSION_FACTOR / 60);
       
         SparkMaxConfig leftConfig = new SparkMaxConfig();
         leftConfig.apply(baseConfig).inverted(isInverted);
@@ -49,7 +54,7 @@ public class ElevatorController {
     
 
         leftElevator.configure(leftConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
-        rightElevator.configure(leftConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+        rightElevator.configure(rightConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
     }
 
@@ -64,6 +69,19 @@ public class ElevatorController {
     public double getDesiredPosition(){
         return leftPID.getMAXMotionSetpointPosition();
     }
-        
+    
+    public double getAppliedOutputLeft(){
+        return leftElevator.getAppliedOutput();
+    }
+
+        public double getAppliedOutputRight(){
+        return rightElevator.getAppliedOutput();
+    }
+
+    public void resetEncoders() {
+    leftElevator.getEncoder().setPosition(0);
+    rightElevator.getEncoder().setPosition(0);
+    setRotation(0); 
+}
 
 }

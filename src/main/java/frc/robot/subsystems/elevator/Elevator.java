@@ -21,6 +21,9 @@ public class Elevator extends SubsystemBase {
   public void periodic() {
     SmartDashboard.putNumber("Elevator position", io.getElevatorPosition()); 
     SmartDashboard.putNumber("Desired position", controller.getDesiredPosition());
+    SmartDashboard.putNumber("Left voltage", controller.getAppliedOutputLeft());
+    SmartDashboard.putNumber("Right voltage", controller.getAppliedOutputRight());
+
   }
 
   public ElevatorController getController() {
@@ -30,5 +33,6 @@ public class Elevator extends SubsystemBase {
   public ElevatorIO getIo() {
     return this.io;
   }
+  
 
 }

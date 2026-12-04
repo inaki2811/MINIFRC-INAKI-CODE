@@ -37,8 +37,8 @@ public class TankController {
         sparkFollower.configure(followerConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     }
 
-    public void setOutput(double leftVelocity) {
-        sparkLeader.set(leftVelocity);
+    public void setOutput(double setVelocity) {
+        sparkLeader.set(setVelocity);
     }
 
 }

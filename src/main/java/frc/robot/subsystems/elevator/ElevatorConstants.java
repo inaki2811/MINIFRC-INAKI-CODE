@@ -3,7 +3,7 @@ package frc.robot.subsystems.elevator;
 public class ElevatorConstants {
 
     
-    public static final int CURRENT_LIMIT = 30;
+    public static final int CURRENT_LIMIT = 40;
     public static final double VOLTAGE_COMPENSATION = 11.0;
     public static final double CONVERSION_FACTOR = 1/11.4545;
 

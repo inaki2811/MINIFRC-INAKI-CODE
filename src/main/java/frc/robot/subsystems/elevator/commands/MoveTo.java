@@ -5,21 +5,40 @@
 package frc.robot.subsystems.elevator.commands;
 
 import edu.wpi.first.wpilibj2.command.Command;
+import frc.robot.subsystems.elevator.Elevator;
+import frc.robot.subsystems.elevator.ElevatorConstants;
+import frc.robot.subsystems.elevator.ElevatorController;
+import frc.robot.subsystems.elevator.ElevatorIO;
 
 /* You should consider using the more terse Command factories API instead https://docs.wpilib.org/en/stable/docs/software/commandbased/organizing-command-based.html#defining-commands */
 public class MoveTo extends Command {
+
+  private final Elevator elevator;
+  private final ElevatorIO io;
+  private final ElevatorController controller;
+  private final double positionRot;
+  
   /** Creates a new MoveTo. */
-  public MoveTo() {
-    // Use addRequirements() here to declare subsystem dependencies.
+  public MoveTo(Elevator elevator, ElevatorIO io, ElevatorController controller, double positionRot) {
+    this.controller = controller;
+    this.elevator = elevator;
+    this.io = io;
+    this.positionRot = positionRot;
+
+    addRequirements(elevator);
   }
 
   // Called when the command is initially scheduled.
   @Override
-  public void initialize() {}
+  public void initialize() {
+
+  }
 
   // Called every time the scheduler runs while the command is scheduled.
   @Override
-  public void execute() {}
+  public void execute() {
+    controller.setRotation(positionRot);
+  }
 
   // Called once the command ends or is interrupted.
   @Override

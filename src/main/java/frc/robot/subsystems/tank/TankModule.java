@@ -28,7 +28,14 @@ public class TankModule {
 
     public void setSpeed(double speed) {
         controller.setOutput(speed);
+
     }
+
+    
+public double getFrontOutput() { return io.getSparkFront().getAppliedOutput(); }
+public double getBackOutput()  { return io.getSparkBack().getAppliedOutput(); }
+public double getFrontCurrent(){ return io.getSparkFront().getOutputCurrent(); }
+public double getBackCurrent() { return io.getSparkBack().getOutputCurrent(); }
 
 
 

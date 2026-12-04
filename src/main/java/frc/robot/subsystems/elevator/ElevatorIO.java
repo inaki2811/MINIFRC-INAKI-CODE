@@ -1,5 +1,6 @@
 package frc.robot.subsystems.elevator;
 
+import com.revrobotics.RelativeEncoder;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 
@@ -29,5 +30,4 @@ public class ElevatorIO {
     public SparkMax getRightElevator() {
         return rightElevator;
     }
-    
 }
