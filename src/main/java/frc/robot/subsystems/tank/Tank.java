@@ -20,7 +20,7 @@ public class Tank extends SubsystemBase {
 
   }
 
-  @Override
+  @Override  
   public void periodic() {
     WheelSpeeds applied = getWheelsSpeeds();
     SmartDashboard.putNumber("Tank/Left applied output", applied.left);
