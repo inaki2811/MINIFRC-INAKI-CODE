@@ -26,7 +26,8 @@ public class RobotContainer {
       () -> driverController.getRightX()
     ));
     
-/* 
+
+  /* 
     elevator.setDefaultCommand(new MoveJoystick(
       elevator, 
       elevator.getController(), 
@@ -37,7 +38,7 @@ public class RobotContainer {
     configureBindings();
   }
 
-  private void configureBindings() {
+  private void configureBindings() {/* 
     driverController.b().onTrue(
       new MoveTo(elevator, elevator.getIo(), elevator.getController(), 0.2));
 
@@ -46,7 +47,7 @@ public class RobotContainer {
 
     driverController.y().onTrue(
       Commands.runOnce(() -> elevator.getController().resetEncoders(), elevator));
-
+*/ 
     driverController.leftTrigger().whileTrue(new Take(intake));
     driverController.rightTrigger().whileTrue(new Outake(intake));
     driverController.leftBumper().whileTrue(new Take(intake, true));

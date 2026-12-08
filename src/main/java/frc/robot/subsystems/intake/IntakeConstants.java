@@ -20,7 +20,7 @@ public class IntakeConstants {
     public static final double HOLD_VOLTAGE = 1.0; 
     public static final double TEST_VOLTS = 3.0; 
     
-    public static final int INTAKE_ID = 5;
+    public static final int INTAKE_ID = 7;
 
 
     public static final double TAKE_VELOCITY = 1000;
