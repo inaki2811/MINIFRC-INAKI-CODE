@@ -1,36 +1,26 @@
-// Copyright (c) FIRST and other WPILib contributors.
-// Open Source Software; you can modify and/or share it under the terms of
-// the WPILib BSD license file in the root directory of this project.
-
 package frc.robot;
 
-import edu.wpi.first.wpilibj.XboxController;
+import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
-import edu.wpi.first.wpilibj2.command.button.JoystickButton;
+import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.subsystems.elevator.Elevator;
-import frc.robot.subsystems.elevator.ElevatorController;
-import frc.robot.subsystems.elevator.commands.MoveJoystick;
 import frc.robot.subsystems.elevator.commands.MoveTo;
+import frc.robot.subsystems.intake.Intake;
+import frc.robot.subsystems.intake.commands.Outake;
+import frc.robot.subsystems.intake.commands.Take;
 import frc.robot.subsystems.tank.Tank;
 import frc.robot.subsystems.tank.commands.DriveJoystick;
 
 public class RobotContainer {
 
-  private final Tank tank;
-
-  private final Elevator elevator;
-
-  private final XboxController driverController;
-
-
+  private final Tank tank = new Tank();
+  private final Elevator elevator = new Elevator();
+  private final Intake intake = new Intake();
+  private final CommandXboxController driverController = new CommandXboxController(0);
 
   public RobotContainer() {
-    this.tank = new Tank();
-    this.elevator = new Elevator();
-    this.driverController = new XboxController(0);
-
-     tank.setDefaultCommand(new DriveJoystick(
+    tank.setDefaultCommand(new DriveJoystick(
       tank,
       () -> -driverController.getLeftY(),
       () -> driverController.getRightX()
@@ -44,25 +34,29 @@ public class RobotContainer {
       () -> (  -driverController.getRightY()) ));
 
 */
-    new JoystickButton(driverController, XboxController.Button.kB.value).onTrue(
-      new MoveTo(elevator, elevator.getIo(), elevator.getController(), 0.2)
-    );
-    
-    new JoystickButton(driverController, XboxController.Button.kA.value).onTrue(
-      new MoveTo(elevator, elevator.getIo(), elevator.getController(), 3.1)
-    );
-    
-    new JoystickButton(driverController, XboxController.Button.kY.value).onTrue(
-      Commands.runOnce(() -> elevator.getController().resetEncoders(), elevator)
-    );
-
-
     configureBindings();
   }
 
+  private void configureBindings() {
+    driverController.b().onTrue(
+      new MoveTo(elevator, elevator.getIo(), elevator.getController(), 0.2));
 
+    driverController.a().onTrue(
+      new MoveTo(elevator, elevator.getIo(), elevator.getController(), 3.1));
 
-  private void configureBindings() {}
+    driverController.y().onTrue(
+      Commands.runOnce(() -> elevator.getController().resetEncoders(), elevator));
+
+    driverController.leftTrigger().whileTrue(new Take(intake));
+    driverController.rightTrigger().whileTrue(new Outake(intake));
+    driverController.leftBumper().whileTrue(new Take(intake, true));
+
+    if (intake.hasGamePiece()) {
+      driverController.setRumble(GenericHID.RumbleType.kLeftRumble, 1);
+      driverController.setRumble(GenericHID.RumbleType.kRightRumble, 1);
+
+    }
+  }
 
   public Command getAutonomousCommand() {
     return Commands.print("No autonomous command configured");

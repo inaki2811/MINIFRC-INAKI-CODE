@@ -3,11 +3,11 @@ package frc.robot.subsystems.intake;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 
-public class intakeIO {
+public class IntakeIO {
 
     private final SparkMax intakeMotor;
 
-    public intakeIO(int id){
+    public IntakeIO(int id){
         this.intakeMotor = new SparkMax(id, MotorType.kBrushless);
     }
 
@@ -25,7 +25,7 @@ public class intakeIO {
     }
 
     public double getVelocity(){
-        return intakeMotor.getEncoder().getPosition();
+        return intakeMotor.getEncoder().getVelocity();
     }
     
     public double getOutputCurrent(){

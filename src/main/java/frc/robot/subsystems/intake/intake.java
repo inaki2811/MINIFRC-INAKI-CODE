@@ -4,30 +4,46 @@
 
 package frc.robot.subsystems.intake;
 
-import edu.wpi.first.wpilibj2.command.Command;
+import java.io.ObjectInputFilter.Config;
 
-/* You should consider using the more terse Command factories API instead https://docs.wpilib.org/en/stable/docs/software/commandbased/organizing-command-based.html#defining-commands */
-public class intake extends Command {
-  /** Creates a new intake. */
-  public intake() {
-    // Use addRequirements() here to declare subsystem dependencies.
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import frc.robot.subsystems.elevator.Elevator;
+import frc.robot.subsystems.elevator.ElevatorController;
+
+public class Intake extends SubsystemBase {
+
+  private final IntakeIO io;
+  private final IntakeController controller;  
+  private boolean hasGamePiece = false;
+
+  public Intake() {
+    this.io = new IntakeIO(IntakeConstants.INTAKE_ID);
+    this.controller = new IntakeController(io);
   }
 
-  // Called when the command is initially scheduled.
   @Override
-  public void initialize() {}
+  public void periodic() {
 
-  // Called every time the scheduler runs while the command is scheduled.
-  @Override
-  public void execute() {}
+    SmartDashboard.putNumber("Intake/Currrent Velocity", io.getVelocity());
+    SmartDashboard.putNumber("Intake/Desired Velocity", controller.getSetPoint());
+    SmartDashboard.putNumber("Intake/Output Current", io.getOutputCurrent());
+    SmartDashboard.putBoolean("Intake/Has Game Piece", hasGamePiece);
 
-  // Called once the command ends or is interrupted.
-  @Override
-  public void end(boolean interrupted) {}
+  }
 
-  // Returns true when the command should end.
-  @Override
-  public boolean isFinished() {
-    return false;
+  public IntakeController getController() {
+    return this.controller;
+  }
+
+  public IntakeIO getIo() {
+    return this.io;
+  }
+    public boolean hasGamePiece() {
+    return hasGamePiece;
+  }
+
+  public void setHasGamePiece(boolean value) {
+    hasGamePiece = value;
   }
 }

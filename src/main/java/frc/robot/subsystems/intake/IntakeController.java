@@ -9,11 +9,11 @@ import com.revrobotics.spark.config.SparkMaxConfig;
 
 import frc.robot.subsystems.elevator.ElevatorConstants;
 
-public class intakeConfig {
+public class IntakeController {
     private final SparkMax intakeMotor;
     private final SparkClosedLoopController closedLoop;
 
-    public intakeConfig(intakeIO io){
+    public IntakeController(IntakeIO io){
         this.intakeMotor = io.getMotor();
         this.closedLoop = io.getMotor().getClosedLoopController();
     }
@@ -25,13 +25,13 @@ public class intakeConfig {
         intakeConfig.smartCurrentLimit(IntakeConstants.CURRENT_LIMIT);
         intakeConfig.secondaryCurrentLimit(IntakeConstants.SECONDARY_CURRENT_LIMIT);
         intakeConfig.encoder.positionConversionFactor(IntakeConstants.CONVERSION_FACTOR);
-        intakeConfig.encoder.velocityConversionFactor(IntakeConstants.CONVERSION_FACTOR / 60);  
-
+        intakeConfig.encoder.velocityConversionFactor(IntakeConstants.CONVERSION_FACTOR );  
+        intakeConfig.inverted(IntakeConstants.IS_INVERTED);
         intakeConfig.closedLoop.pid(
-            0,
-            0,
-            0).
-            feedForward.kV(0);
+            IntakeConstants.kP,
+            IntakeConstants.kI,
+            IntakeConstants.kD).
+            feedForward.kV(IntakeConstants.kV);
         intakeMotor.configure(intakeConfig, com.revrobotics.ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);    
     
     }
