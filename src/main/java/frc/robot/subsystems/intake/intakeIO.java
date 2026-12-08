@@ -31,4 +31,8 @@ public class IntakeIO {
     public double getOutputCurrent(){
         return intakeMotor.getOutputCurrent();
     }
+
+    public void setVoltage(double voltage){
+        intakeMotor.setVoltage(voltage);
+    }
 }

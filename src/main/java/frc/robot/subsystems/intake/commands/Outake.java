@@ -32,6 +32,7 @@ public class Outake extends Command {
   @Override
   public void execute() {
     controller.setVelocity(IntakeConstants.OUTAKE_VELOCITY);
+    intake.setHasGamePiece(false);
   }
 
   // Called once the command ends or is interrupted.

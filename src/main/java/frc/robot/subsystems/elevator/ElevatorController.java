@@ -69,19 +69,24 @@ public class ElevatorController {
     public double getDesiredPosition(){
         return leftPID.getMAXMotionSetpointPosition();
     }
+
+    public boolean isAtSetpoint() {
+        return Math.abs(leftElevator.getEncoder().getPosition() - getDesiredPosition()) < ElevatorConstants.POSITION_TOLERANCE;
+    }
     
     public double getAppliedOutputLeft(){
         return leftElevator.getAppliedOutput();
     }
 
-        public double getAppliedOutputRight(){
+    public double getAppliedOutputRight(){
         return rightElevator.getAppliedOutput();
     }
 
     public void resetEncoders() {
-    leftElevator.getEncoder().setPosition(0);
-    rightElevator.getEncoder().setPosition(0);
-    setRotation(0); 
-}
+        leftElevator.getEncoder().setPosition(0);
+        rightElevator.getEncoder().setPosition(0);
+        setRotation(0); 
+    }
+
 
 }

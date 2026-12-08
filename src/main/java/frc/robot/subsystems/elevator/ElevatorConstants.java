@@ -25,6 +25,10 @@ public class ElevatorConstants {
     public static final int LEFT_ID = 5;
     public static final int RIGHT_ID = 6;
     public static final boolean MOTORS_INVERTED = true;
+    public static final double UP_POSITION = 0;
+    public static final double DOWN_POSITION = 0;
+    public static final double GAP_TIME = 0;
+    public static final double POSITION_TOLERANCE = 0;
 
 
 }

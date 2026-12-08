@@ -4,6 +4,8 @@
 
 package frc.robot.subsystems.elevator.commands;
 
+import edu.wpi.first.math.filter.Debouncer;
+import edu.wpi.first.math.filter.Debouncer.DebounceType;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.elevator.ElevatorConstants;
@@ -17,6 +19,8 @@ public class MoveTo extends Command {
   private final ElevatorIO io;
   private final ElevatorController controller;
   private final double positionRot;
+  private final Debouncer atGoalDebouncer =
+    new Debouncer(ElevatorConstants.GAP_TIME, DebounceType.kRising);
   
   /** Creates a new MoveTo. */
   public MoveTo(Elevator elevator, ElevatorIO io, ElevatorController controller, double positionRot) {
@@ -24,6 +28,7 @@ public class MoveTo extends Command {
     this.elevator = elevator;
     this.io = io;
     this.positionRot = positionRot;
+
 
     addRequirements(elevator);
   }
@@ -47,6 +52,6 @@ public class MoveTo extends Command {
   // Returns true when the command should end.
   @Override
   public boolean isFinished() {
-    return false;
+    return atGoalDebouncer.calculate(controller.isAtSetpoint());
   }
 }

@@ -5,7 +5,9 @@
 package frc.robot.subsystems.elevator;
 
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import frc.robot.subsystems.elevator.commands.MoveTo;
 
 public class Elevator extends SubsystemBase {
   /** Creates a new Elevator. */
@@ -21,10 +23,21 @@ public class Elevator extends SubsystemBase {
   public void periodic() {
     SmartDashboard.putNumber("Elevator position", io.getElevatorPosition()); 
     SmartDashboard.putNumber("Desired position", controller.getDesiredPosition());
+    SmartDashboard.putBoolean("At goal", controller.isAtSetpoint());
     SmartDashboard.putNumber("Left voltage", controller.getAppliedOutputLeft());
     SmartDashboard.putNumber("Right voltage", controller.getAppliedOutputRight());
 
   }
+
+  public Command riseUpCommand() {
+    return new MoveTo(this, io, controller, ElevatorConstants.UP_POSITION);
+  }
+
+  public Command goDownCommand() {
+    return new MoveTo(this, io, controller, ElevatorConstants.DOWN_POSITION);
+  }
+  
+
 
   public ElevatorController getController() {
     return this.controller;

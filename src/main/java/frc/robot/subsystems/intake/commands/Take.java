@@ -39,7 +39,7 @@ public class Take extends Command {
   @Override
   public void execute() {
     controller.setVelocity(IntakeConstants.TAKE_VELOCITY);
-
+    controller.setOutput(1);
     boolean stalled = timer.hasElapsed(IntakeConstants.SPINUP_TIME)
         && io.getOutputCurrent() > IntakeConstants.DETECT_CURRENT
         && io.getVelocity() < IntakeConstants.DETECT_VELOCITY;

@@ -40,6 +40,10 @@ public class IntakeController {
         closedLoop.setSetpoint(velocity, ControlType.kVelocity);
     }
 
+    public void setOutput(double velocity){
+        intakeMotor.set(velocity);
+    }
+
     public double getSetPoint(){
         return closedLoop.getSetpoint();
     }
