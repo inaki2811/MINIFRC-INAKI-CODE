@@ -43,8 +43,8 @@ public class ElevatorController {
         SparkMaxConfig leftConfig = new SparkMaxConfig();
         leftConfig.apply(baseConfig).inverted(isInverted);
 
-        leftConfig.closedLoop.feedbackSensor(FeedbackSensor.kPrimaryEncoder).pid(0, 0, 0).outputRange(-1, 1);
-        leftConfig.closedLoop.feedForward.kV(1).kS(0).kA(0).kG(0);
+        leftConfig.closedLoop.feedbackSensor(FeedbackSensor.kPrimaryEncoder).pid(ElevatorConstants.kP, ElevatorConstants.kI, ElevatorConstants.kD).outputRange(-1, 1);
+        leftConfig.closedLoop.feedForward.kV(ElevatorConstants.kV).kS(ElevatorConstants.kS).kA(ElevatorConstants.kA).kG(ElevatorConstants.kG);
         leftConfig.closedLoop.maxMotion.maxAcceleration(ElevatorConstants.MAX_ACCELERATION ).cruiseVelocity(ElevatorConstants.MAX_VELOCITY).allowedProfileError(ElevatorConstants.MAX_ERROR);
 
 
@@ -58,9 +58,9 @@ public class ElevatorController {
 
     }
 
-    public void setRotation(double rotation) {
-        leftPID.setSetpoint(rotation, ControlType.kMAXMotionPositionControl, ClosedLoopSlot.kSlot0, 0.0);
-    }
+    //public void setRotation(double rotation) {
+   //     leftPID.setSetpoint(rotation, ControlType.kMAXMotionPositionControl, ClosedLoopSlot.kSlot0, 0.0);
+   // }
 
     public void setOutput(double output) {
         leftElevator.set(output);
@@ -82,11 +82,11 @@ public class ElevatorController {
         return rightElevator.getAppliedOutput();
     }
 
-    public void resetEncoders() {
-        leftElevator.getEncoder().setPosition(0);
-        rightElevator.getEncoder().setPosition(0);
-        setRotation(0); 
-    }
+    //public void resetEncoders() {
+   //     leftElevator.getEncoder().setPosition(0);
+   //     rightElevator.getEncoder().setPosition(0);
+   //     setRotation(0); 
+   // }
 
 
 }

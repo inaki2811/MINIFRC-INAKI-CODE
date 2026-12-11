@@ -16,6 +16,8 @@ public class IntakeController {
     public IntakeController(IntakeIO io){
         this.intakeMotor = io.getMotor();
         this.closedLoop = io.getMotor().getClosedLoopController();
+
+        configureMotors();
     }
 
     private void configureMotors(){

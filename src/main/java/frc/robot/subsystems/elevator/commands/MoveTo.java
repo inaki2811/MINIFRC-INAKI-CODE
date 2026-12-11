@@ -42,7 +42,7 @@ public class MoveTo extends Command {
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
-    controller.setRotation(positionRot);
+    //controller.setRotation(positionRot);
   }
 
   // Called once the command ends or is interrupted.

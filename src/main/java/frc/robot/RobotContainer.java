@@ -25,20 +25,7 @@ public class RobotContainer {
   public final SubsystemManager subsystemManager = new SubsystemManager(elevator, intake);
 
   public RobotContainer() {
-    /* 
-    tank.setDefaultCommand(new DriveJoystick(
-      tank,
-      () -> -driverController.getLeftY(),
-      () -> driverController.getRightX()
-    ));
-    */
 
-  
-    elevator.setDefaultCommand(new MoveJoystick(
-      elevator, 
-      elevator.getController(), 
-      elevator.getIo(), 
-      () -> (  -driverController.getRightY()) ));
 
 
     configureBindings();
@@ -49,6 +36,22 @@ public class RobotContainer {
   }
 
   private void configureBindings() {
+       /* 
+    tank.setDefaultCommand(new DriveJoystick(
+      tank,
+      () -> -driverController.getLeftY(),
+      () -> driverController.getRightX()
+    )
+    */
+
+  
+    elevator.setDefaultCommand(new MoveJoystick(
+      elevator, 
+      elevator.getController(), 
+      elevator.getIo(), 
+      () -> (  -driverController.getRightY()) )); 
+    
+    /* 
     driverController.b().onTrue(
       new MoveTo(elevator, elevator.getIo(), elevator.getController(), 0.2));
 
@@ -58,7 +61,6 @@ public class RobotContainer {
     driverController.y().onTrue(
       Commands.runOnce(() -> elevator.getController().resetEncoders(), elevator));
 
-/* 
     driverController.x().onTrue(
       Commands.runOnce(() -> subsystemManager.executeState(RobotState.IDLE))
     );
@@ -73,7 +75,7 @@ public class RobotContainer {
 */
     driverController.leftTrigger().whileTrue(new Take(intake));
     driverController.rightTrigger().whileTrue(new Outake(intake));
-    driverController.leftBumper().whileTrue(new Take(intake, true));
+    driverController.rightBumper().whileTrue(new Take(intake, true));
 
     
     new Trigger(subsystemManager::isGamePieceDetected)
